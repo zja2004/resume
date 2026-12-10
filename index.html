@@ -1,825 +1,483 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>赵俊翱 - 个人简历</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>赵俊翱 | 量化开发（Quant Developer）简历</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --navy: #1b365d;
+            --slate: #2b4c7e;
+            --ink: #1e293b;
+            --muted: #475569;
+            --line: #d9e2ec;
+            --panel: #f8fafc;
+            --badge: #eef2f7;
+            --gutter: 8.5mm;
+            --section-gap: 7px;
         }
 
+        *, *::before, *::after { box-sizing: border-box; }
+
         body {
-            font-family: 'Microsoft YaHei', 'SimSun', Arial, sans-serif;
-            line-height: 1.1;
-            color: #333;
-            background-color: #f5f5f5;
-            font-size: 11px;
+            margin: 0;
+            background: #e8edf2;
+            color: var(--ink);
+            font: 12px/1.4 Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        h1, h2, h3, p, ul { margin: 0; }
+        strong { font-weight: 700; }
+        a { color: var(--navy); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--slate);
+            outline-offset: 3px;
         }
 
         .container {
+            width: 210mm;
             max-width: 210mm;
-            margin: 0 auto;
-            background: white;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
             min-height: 297mm;
+            margin: 24px auto;
+            background: #fff;
+            box-shadow: 0 8px 36px rgb(27 54 93 / 13%);
         }
+
+        .online-link {
+            padding: 5px var(--gutter);
+            border-bottom: 1px solid #1b365d;
+            background: #f1f5f9;
+            color: var(--navy);
+            font-size: 10.5px;
+        }
+        .online-link a { font-weight: 600; }
 
         .header {
-            background: white;
-            color: #333;
-            padding: 8px 15px;
             display: flex;
             align-items: center;
-            gap: 15px;
-            border-bottom: 1px solid #667eea;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 0 var(--gutter);
+            padding: 9px 0 8px;
+            border-bottom: 2px solid var(--navy);
+            background: #fff;
         }
-
-        .profile-img {
-            width: 70px;
-            height: 70px;
-            border-radius: 6px;
-            border: 1px solid #667eea;
-            background: url('照片.jpg') center top/cover;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-            flex-shrink: 0;
-        }
-
-        .header-content {
-            flex: 1;
-        }
-
         .identity-badge {
-            background: linear-gradient(135deg, rgba(54, 101, 67, 0.8) 0%, rgba(228, 178, 18, 0.8) 100%);
-            color: white;
-            padding: 2px 8px;
-            border-radius: 15px;
-            font-size: 0.7em;
-            font-weight: 600;
             display: inline-block;
-            margin-bottom: 4px;
+            padding: 2px 8px;
+            border-left: 3px solid var(--slate);
+            background: var(--badge);
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 700;
         }
-
-        .header h1 {
-            font-size: 1.5em;
-            margin-bottom: 2px;
-            font-weight: 600;
-            color: #333;
+        h1 {
+            margin: 4px 0 3px;
+            color: var(--navy);
+            font-size: 34px;
+            line-height: 1.16;
+            letter-spacing: .09em;
         }
-
-        .header .subtitle {
-            font-size: 0.9em;
-            color: #666;
-            margin-bottom: 4px;
-        }
-
+        .subtitle { color: var(--ink); }
+        .subtitle b { font-weight: 600; }
         .contact-info {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            font-size: 0.75em;
+            gap: 4px 0;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11px;
+            font-style: normal;
+        }
+        .contact-info > * { color: inherit; line-height: 1.1; }
+        .contact-info > * + * {
+            border-left: 1px solid var(--line);
+            margin-left: 10px;
+            padding-left: 10px;
+        }
+        .profile-img {
+            width: 72px;
+            height: 88px;
+            flex: none;
+            display: block;
+            object-fit: cover;
+            object-position: center top;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            background: var(--panel);
         }
 
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            color: #666;
-        }
-
-        .main-content {
-            padding: 8px;
-        }
-
-        .section {
-            margin-bottom: 6px;
+        .main-content { padding: 7px var(--gutter) 7mm; }
+        .main-content > * + *, .column > .section + .section { margin-top: var(--section-gap); }
+        .section, .project-item, .education-item {
+            break-inside: avoid;
             page-break-inside: avoid;
         }
-
         .section-title {
-            font-size: 1em;
-            color: #667eea;
-            border-bottom: 1px solid #e0e0e0;
-            padding-bottom: 1px;
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
-
-        .education-item, .project-item {
-            margin-bottom: 8px;
-            padding: 8px;
-            background: #f8f9fa;
-            border-radius: 4px;
-            border-left: 3px solid #667eea;
-        }
-
-        .education-header, .project-header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
+            gap: 10px;
+            margin-bottom: 3px;
+            color: var(--navy);
+            font-size: 15px;
+            line-height: 1.3;
+            letter-spacing: .045em;
         }
-
-        .school-name, .project-name {
-            font-weight: 600;
-            color: #333;
+        .section-title::after {
+            content: "";
+            flex: 1;
+            border-top: 1px solid var(--line);
         }
-
-        .degree, .project-tech {
-            color: #666;
-            font-style: italic;
+        .entry-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 4px 12px;
         }
-
-        .time {
-            color: #888;
-            font-size: 0.9em;
-        }
-
-        .gpa {
-            color: #667eea;
-            font-weight: 600;
-        }
-
-        .courses {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 3px;
-            margin-top: 1px;
-        }
-
-        .courses-title {
-            font-weight: 600;
-            color: #667eea;
-            margin-bottom: 1px;
-            font-size: 0.8em;
-        }
-
-        .courses p {
-            margin: 1px 0;
-            font-size: 0.75em;
-            line-height: 1.1;
+        h3 { color: var(--navy); font-size: 13px; line-height: 1.4; }
+        .qualification { margin-left: 8px; color: var(--muted); font-size: 11.5px; font-weight: 400; }
+        .entry-meta { color: var(--muted); font-size: 11px; white-space: nowrap; }
+        .gpa { margin-left: 10px; color: var(--navy); font-weight: 700; }
+        .academic-details, .compact-project p, .bottom-grid { font-size: 11.5px; }
+        .academic-details { margin-top: 3px; }
+        .course-list span { white-space: nowrap; }
+        .academic-details strong, .bottom-grid strong { color: var(--navy); }
+        .high-school {
+            margin-top: 3px;
+            padding-top: 3px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 11px;
         }
 
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 4px;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 6px 0;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            background: var(--panel);
+        }
+        .skill-group { min-width: 0; padding: 0 6px; }
+        .skill-group + .skill-group { border-left: 1px solid var(--line); }
+        .skill-group h3 { margin-bottom: 3px; font-size: 12px; }
+        .skill-group ul {
+            padding: 0;
+            list-style: none;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.35;
         }
 
-        .skill-category {
-            background: #f8f9fa;
-            padding: 4px;
-            border-radius: 4px;
-            border-left: 2px solid #667eea;
+        .featured {
+            padding: 7px 10px;
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--slate);
+            border-radius: 2px;
+            background: var(--panel);
         }
-
-        .skill-category h4 {
-            color: #667eea;
-            margin-bottom: 2px;
-            font-size: 0.8em;
-            font-weight: 600;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2px;
-        }
-
-        .skill-tag {
-            background: #667eea;
-            color: white;
-            padding: 1px 4px;
-            border-radius: 8px;
-            font-size: 0.65em;
+        .featured .entry-head { align-items: center; }
+        .tech-label {
+            padding: 2px 6px;
+            border-radius: 3px;
+            background: var(--badge);
+            color: var(--navy);
+            font-size: 10.5px;
             font-weight: 500;
+            line-height: 1.35;
         }
-
-        .highlight {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 6px 10px;
-            border-radius: 6px;
-            margin: 8px 0;
-            font-size: 0.8em;
-            text-align: center;
-            font-weight: 600;
+        .featured .tech-label { text-align: right; text-wrap: balance; }
+        .detail-list { margin-top: 4px; padding-left: 1.25em; list-style-type: square; }
+        .detail-list li + li { margin-top: 2px; }
+        .detail-list li::marker { color: var(--slate); font-size: .8em; }
+        .detail-list strong { color: var(--navy); }
+        .compact-project + .compact-project {
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1px solid var(--line);
         }
+        .compact-project p { margin-top: 2px; }
 
-        .two-column-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .column {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .column .section {
-            margin-bottom: 6px;
-        }
-
-        .achievements {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 4px;
-        }
-
-        .achievement-item {
-            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
-            padding: 4px;
-            border-radius: 4px;
-            border-left: 2px solid #ffc107;
-            font-size: 0.75em;
-        }
-
-        .languages {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 4px;
-        }
-
-        .language-item {
-            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-            padding: 4px;
-            border-radius: 4px;
-            border-left: 2px solid #2196f3;
-            font-size: 0.75em;
-        }
-
-        .project-link {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .project-link:hover {
-            color: #764ba2;
-            text-decoration: underline;
-        }
-
-        /* 为未来交互功能预留的样式 */
+        .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .column { min-width: 0; }
+        .award-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+        .award-line + .award-line, .bottom-grid p + p { margin-top: 3px; }
+        .award-result { color: var(--muted); }
         .interactive-badge {
-            cursor: pointer;
-            transition: all 0.3s ease;
             position: relative;
+            display: inline-block;
+            padding: 0;
+            border: none;
+            border-bottom: 1px dotted var(--slate);
+            background: transparent;
+            color: var(--navy);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
         }
-
-        .interactive-badge:hover {
-            background: #fff3cd;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-
+        .interactive-badge:hover, .interactive-badge:focus-visible { background: var(--badge); }
         .tooltip {
             position: absolute;
-            background: rgba(0,0,0,0.9);
-            color: white;
-            padding: 8px 12px;
-            border-radius: 4px;
-            font-size: 0.8em;
-            white-space: nowrap;
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-
-        .interactive-badge:hover .tooltip {
-            opacity: 1;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.8);
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal-content {
-            position: relative;
-            margin: 5% auto;
-            padding: 20px;
-            width: 80%;
-            max-width: 600px;
-            background: white;
-            border-radius: 10px;
-            animation: slideIn 0.3s ease;
-        }
-
-        .close {
-            position: absolute;
-            right: 15px;
-            top: 10px;
-            font-size: 28px;
-            font-weight: bold;
-            cursor: pointer;
-            color: #aaa;
-        }
-
-        .close:hover {
-            color: #000;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes slideIn {
-            from { transform: translateY(-50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        /* 交互式元素样式 */
-        .interactive-badge {
-            position: relative;
-            cursor: pointer;
-            display: inline-block;
-            border-bottom: 1px dashed #666;
-            transition: all 0.3s ease;
-        }
-
-        .interactive-badge:hover {
-            color: #1e88e5;
-            border-bottom-color: #1e88e5;
-        }
-
-        .interactive-badge .tooltip {
-            visibility: hidden;
-            width: 120px;
-            background-color: rgba(0, 0, 0, 0.8);
-            color: #fff;
-            text-align: center;
-            border-radius: 4px;
-            padding: 5px;
-            position: absolute;
             z-index: 1;
-            bottom: 125%;
-            left: 50%;
-            margin-left: -60px;
-            opacity: 0;
-            transition: opacity 0.3s;
-            font-size: 12px;
-            font-weight: normal;
-        }
-
-        .interactive-badge:hover .tooltip {
-            visibility: visible;
-            opacity: 1;
-        }
-
-        /* 模态框样式 */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
+            bottom: calc(100% + 5px);
             left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(3px);
+            padding: 4px 8px;
+            border-radius: 3px;
+            background: var(--navy);
+            color: white;
+            visibility: hidden;
+            pointer-events: none;
+            white-space: nowrap;
+            font-size: 11px;
+            font-weight: 400;
         }
-
-        .modal-content {
-            background-color: #fefefe;
-            margin: 10% auto;
-            padding: 20px;
-            border: 1px solid #888;
-            width: 80%;
-            max-width: 600px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            animation: modalopen 0.4s;
+        .interactive-badge:is(:hover, :focus-visible) .tooltip { visibility: visible; }
+        .modal {
+            width: min(360px, calc(100% - 32px));
+            max-height: 85vh;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            color: var(--ink);
+            box-shadow: 0 10px 40px rgb(27 54 93 / 20%);
         }
-
-        @keyframes modalopen {
-            from {opacity: 0; transform: translateY(-30px);}
-            to {opacity: 1; transform: translateY(0);}
-        }
-
+        .modal::backdrop { background: rgb(21 37 57 / 55%); }
+        .modal-content { position: relative; padding: 24px; border-top: 3px solid var(--navy); }
+        .modal-content h2 { margin-right: 30px; color: var(--navy); font-size: 17px; }
+        .modal-content p { margin-top: 10px; font-size: 14px; }
         .close {
-            color: #aaa;
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: 3px;
+            background: var(--badge);
+            color: var(--navy);
+            font-size: 22px;
             cursor: pointer;
-            transition: color 0.2s;
+        }
+        .close:hover { background: var(--line); }
+
+        @media screen {
+            body:has(.modal[open]) { overflow: hidden; }
+        }
+        @media screen and (max-width: 810px) {
+            .container { width: 100%; min-height: 100vh; margin: 0 auto; }
+        }
+        @media screen and (max-width: 640px) {
+            :root { --gutter: 16px; --section-gap: 16px; }
+            body { font-size: 14px; line-height: 1.5; }
+            .online-link { font-size: 11px; }
+            .header { align-items: flex-start; gap: 10px; padding: 15px 0; }
+            .profile-img { width: 58px; height: 72px; }
+            .subtitle { font-size: 12px; }
+            .contact-info { gap: 5px 10px; line-height: 1.4; }
+            .contact-info > * + * { margin: 0; padding: 0; border: none; }
+            .main-content { padding-top: 15px; }
+            .entry-head { align-items: flex-start; flex-direction: column; }
+            .qualification { display: block; margin-left: 0; }
+            .academic-details, .compact-project p, .bottom-grid { font-size: 13px; }
+            .skills-grid { grid-template-columns: 1fr 1fr; padding: 0; }
+            .skill-group { padding: 8px; }
+            .skill-group:nth-child(3) { border-left: 0; }
+            .skill-group:nth-child(n+3) { border-top: 1px solid var(--line); }
+            .skill-group ul { font-size: 12px; }
+            .featured .entry-head { align-items: flex-start; }
+            .featured .tech-label { text-align: left; }
+            .detail-list li + li { margin-top: 5px; }
+            .bottom-grid { grid-template-columns: 1fr; gap: var(--section-gap); }
         }
 
-        .close:hover,
-        .close:focus {
-            color: #000;
-            text-decoration: none;
-        }
+        @page { size: A4; margin: 0; }
 
-        /* 打印样式优化 */
         @media print {
-            body {
-                margin: 0;
-                padding: 0;
-                font-size: 10pt;
-                background: white;
-                line-height: 1.0;
-            }
-            .container {
-                width: 100%;
-                max-width: 100%;
-                box-shadow: none;
-                margin: 0;
-                padding: 0;
-            }
-            .main-content {
-                padding: 5px;
-            }
-            .section {
-                page-break-inside: avoid;
-                margin-bottom: 3px;
-            }
-            .header {
-                background: #667eea !important;
-                -webkit-print-color-adjust: exact;
-                color-adjust: exact;
-            }
-            a {
-                text-decoration: none;
-                color: #000;
-            }
-            /* 打印时隐藏交互元素 */
-            .tooltip, .modal {
-                display: none !important;
-            }
-            .interactive-badge {
-                border-bottom: none;
-            }
-        }
-
-        @page {
-            size: A4;
-            margin: 0;
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body { background: white; font-size: 9pt; line-height: 1.4; }
+            .container { min-height: 0; margin: 0; box-shadow: none; }
+            .header { background: #ffffff !important; color: #1e293b !important; }
+            .modal, .modal::backdrop, .tooltip { display: none !important; }
+            .interactive-badge { border: 0; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div style="background: #f0f8ff; padding: 8px; text-align: center; border-bottom: 2px solid #667eea; font-weight: bold; color: #333;">
-            📄 本简历线上查看链接：<a href="https://zja2004.github.io/resume/" target="_blank" style="color: #667eea; text-decoration: none;">https://zja2004.github.io/resume/</a>
-        </div>
+        <p class="online-link">本简历线上查看链接：<a href="https://zja2004.github.io/resume/" target="_blank" rel="noopener">https://zja2004.github.io/resume/</a></p>
         <header class="header">
-            <div class="profile-img"></div>
-            <div class="header-content">
-                <div class="identity-badge">🌟 世界范围最早一批拥抱大模型的大学生<br><small style="font-size: 0.8em; opacity: 0.9;">(2022年12月开始使用ChatGPT，让AI赋能整个本科生涯)</small></div>
+            <div>
+                <p class="identity-badge">求职意向：量化开发（Quant Developer） · 交易系统与数据工程</p>
                 <h1>赵俊翱</h1>
-                <div class="subtitle">Junao Zhao | 生物医学工程专业 | 泛IT技术爱好者 | 初级独立开发者</div>
-                <div class="contact-info">
-                    <div class="contact-item">📱 +86 19802460011</div>
-                    <div class="contact-item">✉️ koliuhiks@gmail.com</div>
-                    <div class="contact-item">🌐 github.com/zja2004</div>
-                    <div class="contact-item">🇨🇳 中国</div>
-                </div>
+                <p class="subtitle"><b lang="en">Junao Zhao</b> | 东南大学 · 生物医学工程（电子信息类） | Python / C++ / 美股量化系统开发</p>
+                <address class="contact-info">
+                    <a href="tel:+8619802460011">+86 19802460011</a>
+                    <a href="mailto:koliuhiks@gmail.com">koliuhiks@gmail.com</a>
+                    <a href="https://github.com/zja2004">github.com/zja2004</a>
+                    <span>中国</span>
+                </address>
             </div>
+            <img src="照片.jpg" alt="赵俊翱" class="profile-img" width="72" height="88">
         </header>
 
         <main class="main-content">
             <section class="section">
                 <h2 class="section-title">个人简介</h2>
-                <p>东南大学生物医学工程专业本科生，具有扎实理工科基础。熟练掌握多种编程语言，在AI、前后端开发、硬件设计等领域有丰富实践经验。2022年12月开始使用ChatGPT，保持每日高强度AI辅助工作。</p>
-                <p><strong>教培行业副业：</strong>本科期间在南京多家教培机构兼职实习，积累了丰富的教学经验。同时发展了多位自己的生源，建立了稳定的教学关系。擅长教授小学数学、初中数理化、高中数理化以及A-Level数理化进阶数学，累计教学收入达五位数以上，展现出优秀的沟通能力和教学天赋。</p>
+                <p>东南大学生物医学工程（电子信息类）本科生，GPA 3.9/4.8。概率论与数理统计 94、机器学习 94、线性代数 93，熟练使用 Python、C++ 与 Linux 进行系统开发。独立搭建美股多因子研究与回测框架，通过 Interactive Brokers（IBKR）API 将实时信号接入模拟盘，完成自动下单。具备华大基因大数据处理 Pipeline 与 CLI/Agent 开发经验，注重系统稳定性、代码可维护性和数据验证。</p>
             </section>
 
             <section class="section">
                 <h2 class="section-title">教育背景</h2>
                 <div class="education-item">
-                    <div class="education-header">
-                        <div>
-                            <div class="school-name">东南大学</div>
-                            <div class="degree">生物医学工程（电子信息类）| 本科</div>
-                        </div>
-                        <div class="time">2022.8 - 至今</div>
+                    <div class="entry-head">
+                        <h3>东南大学<span class="qualification">生物医学工程（电子信息类）| 本科</span></h3>
+                        <p class="entry-meta">2022.8 - 至今 <span class="gpa">GPA: 3.9/4.8</span></p>
                     </div>
-                    <div class="gpa">GPA: 3.9/4.8</div>
-                    <div class="courses" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;">
-                        <div>
-                            <div class="courses-title">主要课程及成绩：</div>
-                            <p style="margin: 5px 0; line-height: 1.3;">工科数学分析、线性代数(93)、概率论与数理统计(94)、C++程序设计、机器学习(94)、电路基础(95)、数字电子技术(90)、电子电路基础(89)</p>
-                        </div>
-                        <div>
-                            <div class="courses-title" style="margin-top: 0;">更多课程：</div>
-                            <p style="margin: 5px 0; line-height: 1.3;">数字信号处理(80)、医学电子传感器(90)、有机化学(99)、生物化学(95)、分析化学(88)、无机化学(93)</p>
-                            <p style="margin: 5px 0; line-height: 1.3;"><strong>自学：</strong>计算机组成原理、编译原理、计算机网络、机械原理、自动控制原理、电机学、通信原理、高频电子线路</p>
-                        </div>
+                    <div class="academic-details">
+                        <p class="course-list"><strong>核心数理与计算课程</strong>　<span>概率论与数理统计(94)</span>、<span>机器学习(94)</span>、<span>线性代数(93)</span>、<span>工科数学分析</span>、<span>C++程序设计</span>、<span>数字信号处理(80)</span>、<span>电路基础(95)</span>、<span>数字电子技术(90)</span></p>
+                        <p><strong>拓展自学</strong>　计算机组成原理、计算机网络、自动控制原理、编译原理</p>
                     </div>
                 </div>
-                <div class="education-item" style="margin-bottom: 5px;">
-                    <p style="margin: 0; font-size: 0.9em;"><strong>东北育才学校（全国三十强高中）</strong> 高中 (2019.8-2022.6) | 高考651分 数学132 物理92 化学96 生物94</p>
-                </div>
+                <p class="education-item high-school"><strong>东北育才学校（全国三十强高中）</strong> (2019.8 - 2022.6) | 高考651分（数学132、物理92）</p>
             </section>
 
             <section class="section">
-                <h2 class="section-title">技能清单</h2>
+                <h2 class="section-title">核心技术栈</h2>
                 <div class="skills-grid">
-                    <div class="skill-category">
-                        <h4>编程语言</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">C++</span>
-                            <span class="skill-tag">MATLAB</span>
-                            <span class="skill-tag">Java</span>
-                            <span class="skill-tag">JavaScript</span>
-                        </div>
+                    <div class="skill-group">
+                        <h3>编程语言</h3>
+                        <ul><li>Python、C++</li><li>SQL (MySQL)</li><li>MATLAB、Bash</li></ul>
                     </div>
-                    <div class="skill-category">
-                        <h4>前端技术</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">HTML/CSS</span>
-                            <span class="skill-tag">Vue.js</span>
-                            <span class="skill-tag">网站部署</span>
-                        </div>
+                    <div class="skill-group">
+                        <h3>量化与交易系统</h3>
+                        <ul><li>IBKR TWS API、ib_insync</li><li>美股行情与历史数据管线</li><li>多因子回测框架、滑点/手续费建模</li><li>Paper Trading 实盘验证</li></ul>
                     </div>
-                    <div class="skill-category">
-                        <h4>后端技术</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Node.js</span>
-                            <span class="skill-tag">Spring</span>
-                            <span class="skill-tag">MySQL</span>
-                        </div>
+                    <div class="skill-group">
+                        <h3>数据分析与建模</h3>
+                        <ul><li>NumPy、Pandas、SciPy</li><li>scikit-learn、PyTorch</li><li>时间序列分析</li></ul>
                     </div>
-                    <div class="skill-category">
-                        <h4>AI/机器学习</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">TensorFlow</span>
-                            <span class="skill-tag">PyTorch</span>
-                            <span class="skill-tag">scikit-learn</span>
-                            <span class="skill-tag">YOLO</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>硬件技术</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">STM32</span>
-                            <span class="skill-tag">51单片机</span>
-                            <span class="skill-tag">PCB设计</span>
-                            <span class="skill-tag">电路仿真</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>其他工具</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">SolidWorks</span>
-                            <span class="skill-tag">LaTeX</span>
-                            <span class="skill-tag">Linux</span>
-                            <span class="skill-tag">SSH</span>
-                            <span class="skill-tag">Multisim</span>
-                        </div>
+                    <div class="skill-group">
+                        <h3>系统工程与运维</h3>
+                        <ul><li>Linux、Docker、Conda</li><li>Git、SSH 远程运维</li><li>LLM / MCP 工具链</li></ul>
                     </div>
                 </div>
             </section>
-
-            <div class="highlight">
-                <strong>🚀 技术亮点：</strong>最早一批拥抱AI的大学生，熟悉主流大模型，每周跟踪GitHub热榜和最新技术动态。
-            </div>
 
             <section class="section">
-                <h2 class="section-title">项目经历</h2>
-                <div class="project-item">
-                    <div class="project-header">
-                        <div class="project-name">斐波那契2048游戏 🎮</div>
-                        <div class="project-tech">JavaScript, HTML5, CSS3</div>
+                <h2 class="section-title">核心量化项目经历</h2>
+                <article class="project-item featured">
+                    <div class="entry-head">
+                        <h3>美股多因子量化研究与 IBKR 模拟盘交易系统（独立研发）</h3>
+                        <p class="tech-label" lang="en">Python, IBKR TWS API, ib_insync, Pandas, NumPy, SciPy, Linux</p>
                     </div>
-                    <p>独立开发的创新版2048游戏，采用斐波那契数列作为合并规则替代传统的2的幂次方。从零开始设计游戏逻辑，实现了完整的游戏状态管理、动画效果和得分系统。采用响应式设计，完美适配桌面端和移动端，支持键盘操作和触摸手势。通过CSS3动画优化用户体验，实现流畅的方块移动和合并效果。</p>
-                    <p><strong>🔗</strong> <a href="https://github.com/zja2004/Fibonacci2048" target="_blank" class="project-link">github.com/zja2004/Fibonacci2048</a></p>
-                </div>
-                <div class="project-item">
-                    <div class="project-header">
-                        <div class="project-name">AI辅助数据结构教程 📚</div>
-                        <div class="project-tech">AI工具, 教育技术, Markdown</div>
-                    </div>
-                    <p>独立创作的综合性数据结构学习教程，充分利用AI工具进行内容生成和优化。涵盖链表、栈、队列、树、图等常用数据结构的原理分析、代码实现和实际应用场景。采用渐进式教学方法，配合大量示例代码和可视化图解，帮助读者深入理解抽象概念。整个教程结构清晰，内容丰富，体现了AI时代的高效学习方法。</p>
-                    <p><strong>🔗</strong> <a href="https://github.com/zja2004/data-structures" target="_blank" class="project-link">github.com/zja2004/data-structures</a></p>
-                </div>
-                <div class="project-item">
-                    <div class="project-header">
-                        <div class="project-name">辛普森一家图像识别系统</div>
-                        <div class="project-tech">TensorFlow, Python, OpenCV</div>
-                    </div>
-                    <p>基于深度学习的图像识别系统，能够准确识别《辛普森一家》动画中的不同角色。独立完成数据集收集与预处理、CNN网络架构设计、模型训练与优化全流程。采用数据增强技术提升模型泛化能力，通过调参和正则化技术解决过拟合问题。最终实现了90%以上的识别准确率，展现了扎实的深度学习实践能力。</p>
-                </div>
-                <div class="project-item">
-                    <div class="project-header">
-                        <div class="project-name">智能医用雾化器设计 🏥</div>
-                        <div class="project-tech">STM32, 嘉立创EDA, C语言, 传感器技术</div>
-                    </div>
-                    <p>设计开发的智能医用雾化器控制系统，使用嘉立创EDA绘制STM32控制板PCB。实现温湿度精确控制、手动/自动双模式切换、OLED屏幕实时显示、语音播报功能。通过网络通信模块远程控制继电器开关，实现雾化器的智能启停。整个系统集成了多种传感器和执行器，体现了完整的嵌入式系统设计能力和医疗设备开发经验。</p>
-                </div>
-
+                    <ul class="detail-list">
+                        <li><strong>美股行情与历史数据管线</strong>　基于 Python 与 IBKR TWS API（ib_insync）接入盈透证券美股历史及实时行情，完成复权清洗、缺失值校验与本地结构化存储，使离线回测与模拟盘使用一致的数据口径。</li>
+                        <li><strong>自研量价多因子研发</strong>　在高流动性美股标的池中，以价量动量、波动率状态与量价背离构建 Alpha 因子。通过横截面去极值（Winsorize）、标准化（Z-Score）及相关性筛选，生成多因子复合打分信号。</li>
+                        <li><strong>回测框架搭建与绩效验证</strong>　实现多周期历史回测引擎，显式建模佣金、滑点与信号滞后，规避前视偏差（Look-ahead Bias），执行样本外（Out-of-Sample）验证。<strong>策略在历史回测中取得约 40% 的年均收益率</strong>，同步跟踪收益波动比、最大回撤与换手率。</li>
+                        <li><strong>IBKR 模拟盘（Paper Trading）实盘链路闭环</strong>　将因子策略接入模拟盘，定时触发信号、计算目标仓位并提交限价或市价委托。通过订单状态回调、持仓对账、断线重连与基础风控拦截，验证策略在真实交易接口与盘口环境下的可执行性。</li>
+                    </ul>
+                </article>
             </section>
 
-            <div class="two-column-container">
-                <div class="column">
-                    <section class="section">
-                        <h2 class="section-title">科研经历</h2>
-                        <div class="project-item">
-                            <div class="project-header">
-                                <div class="project-name">掺锰普鲁士蓝纳米酶研究</div>
-                                <div class="project-tech">生化材料</div>
-                            </div>
-                            <p>参与纳米材料合成与表征，研究催化机制。</p>
-                        </div>
-                        <div class="project-item">
-                            <div class="project-header">
-                                <div class="project-name">超声膈肌科研训练</div>
-                                <div class="project-tech">医学影像</div>
-                            </div>
-                            <p>参与医学影像研究，结合工程技术解决医学问题。</p>
-                        </div>
-                    </section>
-
-                    <!-- 获奖经历和语言能力合并为紧凑布局 -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px;">
-                        <section class="section" style="margin-bottom: 0;">
-                            <h2 class="section-title" style="font-size: 0.9em; margin-bottom: 3px;">获奖经历</h2>
-                            <div style="display: flex; flex-direction: column; gap: 3px;">
-                                <div style="background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); padding: 3px 6px; border-radius: 3px; border-left: 2px solid #ffc107; font-size: 0.7em;">
-                                    <strong class="interactive-badge" data-modal="competition-modal" style="font-size: 0.75em;">
-                                        东南大学电子设计竞赛
-                                        <span class="tooltip">点击查看获奖证书</span>
-                                    </strong><br>
-                                    <span style="font-size: 0.65em; color: #666;">2024年校级一等奖</span>
-                                </div>
-                                <div style="background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); padding: 3px 6px; border-radius: 3px; border-left: 2px solid #ffc107; font-size: 0.7em;">
-                                    <strong class="interactive-badge" data-modal="scholarship-modal" style="font-size: 0.75em;">
-                                        至善学子奖学金
-                                        <span class="tooltip">点击查看奖学金证书</span>
-                                    </strong><br>
-                                    <span style="font-size: 0.65em; color: #666;">学术表现优异</span>
-                                </div>
-                            </div>
-                        </section>
-
-                        <section class="section" style="margin-bottom: 0;">
-                            <h2 class="section-title" style="font-size: 0.9em; margin-bottom: 3px;">语言能力</h2>
-                            <div style="display: flex; flex-direction: column; gap: 3px;">
-                                <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 3px 6px; border-radius: 3px; border-left: 2px solid #2196f3; font-size: 0.7em;">
-                                    <strong style="font-size: 0.75em;">英语</strong><br>
-                                    <span class="interactive-badge" data-modal="cet6-modal" style="font-size: 0.65em;">
-                                        CET-6: 563分
-                                        <span class="tooltip">点击查看成绩单</span>
-                                    </span><br>
-                                    <span style="font-size: 0.6em; color: #666;">可与Native Speaker流利对话</span>
-                                </div>
-                                <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 3px 6px; border-radius: 3px; border-left: 2px solid #2196f3; font-size: 0.7em;">
-                                    <strong style="font-size: 0.75em;">西班牙语</strong><br>
-                                    <span style="font-size: 0.65em; color: #666;">二外，基础水平</span>
-                                </div>
-                            </div>
-                        </section>
+            <section class="section">
+                <h2 class="section-title">实习经历</h2>
+                <article class="project-item">
+                    <div class="entry-head">
+                        <h3>深圳华大基因（BGI）<span class="qualification">研发与数据工程实习生</span></h3>
+                        <p class="entry-meta">2025.07 - 至今</p>
                     </div>
-                </div>
+                    <ul class="detail-list">
+                        <li><strong>大规模数据分析 Pipeline</strong>　参与高通量测序数据分析 Pipeline 研发与自动化调度，使用 Python、Linux、Conda 与 Docker 构建可复现的工作流，保障大批量计算任务稳定、高效执行。</li>
+                        <li><strong>AI CLI 与工程工具链开发（bgi-cli / MCP Agent）</strong>　主导垂直领域命令行工具 bgi-cli 与 MCP Agent 的架构设计与开发，集成多模型接口，支持自动生成脚本、调度容器与运行环境。</li>
+                        <li><strong>自动化控制与平台部署</strong>　编写实验室自动化设备控制脚本，独立完成开源技术知识社区的二次开发、Linux 服务器部署与运维。</li>
+                    </ul>
+                </article>
+            </section>
 
+            <section class="section">
+                <h2 class="section-title">其他代表性工程项目</h2>
+                <article class="project-item compact-project">
+                    <div class="entry-head">
+                        <h3>基于深度学习的图像识别与泛化优化系统</h3>
+                        <p class="tech-label" lang="en">Python, TensorFlow, OpenCV</p>
+                    </div>
+                    <p>以《辛普森一家》角色为识别对象，独立完成数据清洗、数据增强与 CNN 搭建，通过正则化与调参控制过拟合，测试集识别准确率达 90%+。</p>
+                </article>
+                <article class="project-item compact-project">
+                    <div class="entry-head">
+                        <h3>STM32 智能嵌入式控制系统</h3>
+                        <p class="tech-label">C/C++, STM32, 通信协议, PCB</p>
+                    </div>
+                    <p>独立设计雾化器控制板并开发嵌入式 C 固件，实现多传感器采集、实时温湿度闭环控制与远程网络通信联调，获 2024 年校级电赛一等奖。</p>
+                </article>
+            </section>
+
+            <div class="bottom-grid">
                 <div class="column">
                     <section class="section">
-                        <h2 class="section-title">实践经历</h2>
-                        <div class="project-item">
-                            <div class="project-header">
-                                <div class="project-name">家教工作</div>
-                                <div class="time">本科期间</div>
-                            </div>
-                            <p>从事中小学生家教，累计收入五位数以上。教授小学数学、初中数理化、高中数理化、A-Level数理化进阶数学。</p>
-                        </div>
-                        <div class="project-item">
-                            <div class="project-header">
-                                <div class="project-name">Linux服务器运维</div>
-                                <div class="time">2023年至今</div>
-                            </div>
-                            <p>管理维护个人Linux服务器，熟练使用SSH远程管理，具备基础系统运维能力。</p>
-                        </div>
+                        <h2 class="section-title">获奖荣誉</h2>
+                        <p class="award-line">
+                            <button type="button" class="interactive-badge" data-modal="competition-modal" aria-haspopup="dialog" aria-controls="competition-modal">东南大学电子设计竞赛<span class="tooltip" aria-hidden="true">点击查看获奖详情</span></button>
+                            <span class="award-result">2024年校级一等奖</span>
+                        </p>
+                        <p class="award-line">
+                            <button type="button" class="interactive-badge" data-modal="scholarship-modal" aria-haspopup="dialog" aria-controls="scholarship-modal">至善学子奖学金<span class="tooltip" aria-hidden="true">点击查看奖学金详情</span></button>
+                            <span class="award-result">学术表现优异</span>
+                        </p>
                     </section>
-
                     <section class="section">
-                        <h2 class="section-title">兴趣爱好</h2>
-                        <p><strong>技术相关：</strong>AI作曲、追踪GitHub热榜、关注大模型发展动态</p>
-                        <p><strong>体育运动：</strong>游泳（1000m蛙泳21分钟）、户外爬山、探险、自驾游</p>
-                        <p><strong>其他：</strong>钢琴、地理、科技产品体验</p>
+                        <h2 class="section-title">语言能力</h2>
+                        <p><strong>英语</strong>　<button type="button" class="interactive-badge" data-modal="cet6-modal" aria-haspopup="dialog" aria-controls="cet6-modal">CET-6: 563分<span class="tooltip" aria-hidden="true">点击查看六级成绩</span></button> | 英文读写及口语交流流利，可高效阅读英文量化文献与 IBKR 官方 API 文档。</p>
+                        <p><strong>西班牙语</strong>　二外，基础水平</p>
                     </section>
                 </div>
+                <section class="section column">
+                    <h2 class="section-title">工程运维与综合素养</h2>
+                    <p><strong>Linux 服务器运维（2023年至今）</strong>　长期管理个人 Linux 服务器，通过 SSH 维护服务与定时任务，保障脚本稳定运行。</p>
+                    <p><strong>数理教学辅导（本科期间）</strong>　辅导初高中及 A-Level 数理化，按学生背景拆解问题，形成清晰的推导与讲解步骤。</p>
+                    <p><strong>技术追踪与兴趣</strong>　研究量化交易系统，跟踪开源技术生态，热爱长距离游泳（1000m蛙泳）与户外运动。</p>
+                </section>
             </div>
         </main>
     </div>
 
-    <!-- 模态框结构 - 为未来功能预留 -->
-    <div id="cet6-modal" class="modal">
+    <dialog id="cet6-modal" class="modal" aria-labelledby="cet6-title">
         <div class="modal-content">
-            <span class="close">&times;</span>
-            <h3>英语六级成绩单</h3>
-            <p>成绩：563分</p>
-            <p><em>注：此处将来可以显示成绩单图片</em></p>
+            <button type="button" class="close" aria-label="关闭">&times;</button>
+            <h2 id="cet6-title">英语六级成绩</h2>
+            <p>CET-6 成绩 <strong>563 分</strong></p>
         </div>
-    </div>
-
-    <div id="competition-modal" class="modal">
+    </dialog>
+    <dialog id="competition-modal" class="modal" aria-labelledby="competition-title">
         <div class="modal-content">
-            <span class="close">&times;</span>
-            <h3>东南大学电子设计竞赛获奖证书</h3>
-            <p>奖项：2024年校级一等奖</p>
-            <p><em>注：此处将来可以显示获奖证书图片</em></p>
+            <button type="button" class="close" aria-label="关闭">&times;</button>
+            <h2 id="competition-title">东南大学电子设计竞赛</h2>
+            <p>2024 年校级一等奖</p>
         </div>
-    </div>
-
-    <div id="scholarship-modal" class="modal">
+    </dialog>
+    <dialog id="scholarship-modal" class="modal" aria-labelledby="scholarship-title">
         <div class="modal-content">
-            <span class="close">&times;</span>
-            <h3>至善学子奖学金证书</h3>
-            <p>荣誉：学术表现优异</p>
-            <p><em>注：此处将来可以显示奖学金证书图片</em></p>
+            <button type="button" class="close" aria-label="关闭">&times;</button>
+            <h2 id="scholarship-title">至善学子奖学金</h2>
+            <p>获奖荣誉：学术表现优异</p>
         </div>
-    </div>
+    </dialog>
 
     <script>
-        // 打印优化
-        window.addEventListener('beforeprint', function() {
-            document.body.style.fontSize = '12px';
-        });
-        
-        window.addEventListener('afterprint', function() {
-            document.body.style.fontSize = '';
-        });
+        for (const badge of document.querySelectorAll('.interactive-badge[data-modal]')) {
+            const modal = document.getElementById(badge.dataset.modal);
+            badge.addEventListener('click', () => modal.showModal());
+        }
 
-        // 交互功能 - 模态框控制
-        document.addEventListener('DOMContentLoaded', function() {
-            // 获取所有交互式徽章
-            const badges = document.querySelectorAll('.interactive-badge[data-modal]');
-            const modals = document.querySelectorAll('.modal');
-            const closeButtons = document.querySelectorAll('.close');
-
-            // 为每个徽章添加点击事件
-            badges.forEach(badge => {
-                badge.addEventListener('click', function() {
-                    const modalId = this.getAttribute('data-modal');
-                    const modal = document.getElementById(modalId);
-                    if (modal) {
-                        modal.style.display = 'block';
-                        document.body.style.overflow = 'hidden'; // 防止背景滚动
-                    }
-                });
+        for (const modal of document.querySelectorAll('.modal')) {
+            modal.querySelector('.close').addEventListener('click', () => modal.close());
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) modal.close();
             });
-
-            // 关闭按钮事件
-            closeButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    this.closest('.modal').style.display = 'none';
-                    document.body.style.overflow = 'auto';
-                });
-            });
-
-            // 点击模态框背景关闭
-            modals.forEach(modal => {
-                modal.addEventListener('click', function(e) {
-                    if (e.target === this) {
-                        this.style.display = 'none';
-                        document.body.style.overflow = 'auto';
-                    }
-                });
-            });
-
-            // ESC键关闭模态框
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    modals.forEach(modal => {
-                        modal.style.display = 'none';
-                    });
-                    document.body.style.overflow = 'auto';
-                }
-            });
-
-            // GitHub链接点击统计（可选功能）
-            const projectLinks = document.querySelectorAll('.project-link');
-            projectLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                    console.log('项目链接被点击:', this.href);
-                    // 这里可以添加访问统计代码
-                });
-            });
-        });
-
-        // 页面加载完成后的初始化
-        window.addEventListener('load', function() {
-            console.log('简历页面加载完成 - 赵俊翱');
-            console.log('GitHub项目链接已激活');
-            console.log('交互功能已就绪，等待未来扩展');
-        });
+            // 原生 dialog 处理 Escape、焦点限制及关闭后的焦点归还。
+        }
     </script>
 </body>
 </html>
